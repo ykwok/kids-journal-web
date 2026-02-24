@@ -1,0 +1,76 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  input::placeholder {
+    color: #94A3B8;
+  }
+
+  ::-webkit-scrollbar {
+    width: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  /* Pill Button */
+  .pill-btn {
+    @apply px-6 py-[14px] rounded-2xl border-none text-base font-bold cursor-pointer transition-all duration-100 select-none;
+    @apply active:translate-y-1 active:shadow-none;
+  }
+
+  .pill-btn-primary {
+    @apply bg-green text-white shadow-pill-green;
+    @apply hover:brightness-105;
+    @apply disabled:bg-border disabled:shadow-none disabled:cursor-not-allowed;
+  }
+
+  .pill-btn-secondary {
+    @apply bg-white text-text shadow-pill-gray border-2 border-border;
+    @apply hover:brightness-95;
+  }
+
+  /* Card */
+  .card {
+    @apply bg-white rounded-2xl border-2 border-border shadow-card-md;
+  }
+
+  /* Input */
+  .input-field {
+    @apply w-full px-4 py-[14px] rounded-xl border-2 border-border bg-bg;
+    @apply text-lg font-semibold text-text outline-none;
+    @apply focus:border-green transition-colors;
+  }
+
+  /* 保留旧动画以便兼容 */
+  .animate-bounce-in {
+    animation: bounceIn 0.5s ease-out;
+  }
+
+  @keyframes bounceIn {
+    0% {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    50% {
+      transform: scale(1.02);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
